@@ -14,3 +14,8 @@ spring:
   flyway:
     # 먼저 배포된 번호보다 앞선 번호가 나중에 병합돼도 적용
     out-of-order: true
+
+app:
+  cors:
+    # 쉼표로 여러 주소 지정
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
