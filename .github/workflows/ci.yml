@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  java:
+    name: Java build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Java comment rules
+        run: java tools/JavaCommentCheck.java
+
+      # 병합된 DB 변경 파일은 추가만 허용
+      - name: Merged migrations are never edited
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin "$GITHUB_BASE_REF"
+          changed=$(git diff --no-renames --name-only --diff-filter=MD FETCH_HEAD HEAD -- ':(glob)**/db/migration/**')
+          if [ -n "$changed" ]; then
+            echo "::error::Add a new migration file instead of editing: $changed"
+            exit 1
+          fi
+
+      - run: ./gradlew build --console=plain
