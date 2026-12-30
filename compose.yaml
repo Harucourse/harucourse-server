@@ -1,0 +1,23 @@
+# 로컬 DB, 값은 scripts/env.sh로 만든 ~/.harucourse/.env에서 읽음
+name: harucourse
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: harucourse
+      MYSQL_USER: harucourse
+      MYSQL_PASSWORD: ${DB_PASSWORD:?scripts/env.sh init 먼저 실행}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+volumes:
+  mysql-data:

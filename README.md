@@ -2,7 +2,43 @@
 
 하루코스 백엔드 서버 저장소.
 
-아직 실행할 코드가 없습니다. Spring 프로젝트가 추가되면 실행 방법을 이 문서에 적습니다.
+Java 21과 Spring Boot로 만든 멀티모듈 프로젝트이며, 서버 하나로 실행합니다.
+
+## 실행
+
+Java 21과 Docker가 필요합니다. 환경변수는 저장소 밖 `~/.harucourse/.env`에 저장됩니다.
+
+환경변수 파일 만들기. 처음 한 번만 실행합니다.
+
+```bash
+scripts/env.sh init
+```
+
+로컬 MySQL 시작:
+
+```bash
+docker compose --env-file ~/.harucourse/.env up -d --wait
+```
+
+서버 시작:
+
+```bash
+./gradlew :app:bootRun
+```
+
+`http://localhost:8080/actuator/health`가 `UP`이면 정상입니다.
+
+## 검사
+
+PR을 올리기 전에 실행합니다. 테스트가 MySQL 컨테이너를 사용하므로 Docker를 켜 두어야 합니다.
+
+```bash
+java tools/JavaCommentCheck.java
+```
+
+```bash
+./gradlew build
+```
 
 ## 브랜치
 
