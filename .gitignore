@@ -22,3 +22,28 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Gradle 실행에 필요한 파일은 포함
+!gradle/wrapper/gradle-wrapper.jar
+
+# 빌드 결과물
+.gradle/
+build/
+
+# IDE와 OS 파일
+.idea/
+.DS_Store
+
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# 에이전트 작업 파일
+.agent-work/
+.claude/
+.codex/
+
+# 에이전트 지침 파일
+AGENTS.md
+CLAUDE.md
