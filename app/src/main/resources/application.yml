@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: harucourse
+  config:
+    import: optional:file:${user.home}/.harucourse/.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3306/harucourse?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${DB_USERNAME:harucourse}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    # 먼저 배포된 번호보다 앞선 번호가 나중에 병합돼도 적용
+    out-of-order: true
