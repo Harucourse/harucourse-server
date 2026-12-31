@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.harucourse.common.dto.ApiResult;
 import com.harucourse.common.exception.BusinessException;
 import com.harucourse.sample.dto.SampleRequest;
 import com.harucourse.sample.type.SampleErrorCode;
@@ -22,17 +23,19 @@ public class SampleController {
 
     /** 받은 값을 그대로 응답 */
     @PostMapping
-    public SampleRequest echo(@Valid @RequestBody SampleRequest request) {
+    public ApiResult<SampleRequest> echo(@Valid @RequestBody SampleRequest request) {
 
-        return request;
+        return ApiResult
+                .success(request);
     }
 
     /** 쿼리의 상태 코드, 없거나 비면 none */
     @GetMapping
-    public String status(@RequestParam(required = false) SampleStatus status) {
+    public ApiResult<String> status(@RequestParam(required = false) SampleStatus status) {
 
-        return status == null ? "none" : status
-                .name();
+        return ApiResult
+                .success(status == null ? "none" : status
+                        .name());
     }
 
     /** 지정한 업무 예외 발생 */
