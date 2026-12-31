@@ -93,9 +93,13 @@ class HarucourseApplicationTests {
                 ))
                 .andExpect(status()
                         .is(expectedStatus))
-                .andExpect(jsonPath("$.code")
+                .andExpect(jsonPath("$.success")
+                        .value(false))
+                .andExpect(jsonPath("$.data")
+                        .isEmpty())
+                .andExpect(jsonPath("$.error.errorCode")
                         .value(code))
-                .andExpect(jsonPath("$.message")
+                .andExpect(jsonPath("$.error.message")
                         .value(message));
     }
 
@@ -111,7 +115,11 @@ class HarucourseApplicationTests {
                                 """))
                 .andExpect(status()
                         .isOk())
-                .andExpect(jsonPath("$.status")
+                .andExpect(jsonPath("$.success")
+                        .value(true))
+                .andExpect(jsonPath("$.error")
+                        .isEmpty())
+                .andExpect(jsonPath("$.data.status")
                         .value("in-progress"));
     }
 
@@ -131,9 +139,9 @@ class HarucourseApplicationTests {
                         .content(body))
                 .andExpect(status()
                         .isBadRequest())
-                .andExpect(jsonPath("$.code")
+                .andExpect(jsonPath("$.error.errorCode")
                         .value("BAD_REQUEST"))
-                .andExpect(jsonPath("$.message")
+                .andExpect(jsonPath("$.error.message")
                         .isNotEmpty());
     }
 
@@ -156,8 +164,8 @@ class HarucourseApplicationTests {
                         ))
                 .andExpect(status()
                         .isOk())
-                .andExpect(content()
-                        .string(expected));
+                .andExpect(jsonPath("$.data")
+                        .value(expected));
     }
 
     @ParameterizedTest
@@ -176,7 +184,7 @@ class HarucourseApplicationTests {
                         ))
                 .andExpect(status()
                         .isBadRequest())
-                .andExpect(jsonPath("$.code")
+                .andExpect(jsonPath("$.error.errorCode")
                         .value("BAD_REQUEST"));
     }
 
@@ -188,7 +196,7 @@ class HarucourseApplicationTests {
                 .perform(get("/api/nothing"))
                 .andExpect(status()
                         .isNotFound())
-                .andExpect(jsonPath("$.code")
+                .andExpect(jsonPath("$.error.errorCode")
                         .value("NOT_FOUND"));
     }
 
@@ -200,7 +208,7 @@ class HarucourseApplicationTests {
                 .perform(get("/api/samples/unexpected"))
                 .andExpect(status()
                         .isInternalServerError())
-                .andExpect(jsonPath("$.code")
+                .andExpect(jsonPath("$.error.errorCode")
                         .value("INTERNAL_SERVER_ERROR"))
                 .andExpect(content()
                         .string(not(containsString("SELECT"))));
