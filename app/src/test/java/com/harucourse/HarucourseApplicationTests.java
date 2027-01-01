@@ -292,7 +292,10 @@ class HarucourseApplicationTests {
     void storesUtcTimeAndCode() {
 
         // given
-        Sample sample = new Sample(SampleStatus.IN_PROGRESS);
+        Sample sample = Sample
+                .builder()
+                .status(SampleStatus.IN_PROGRESS)
+                .build();
 
         // when
         entityManager
@@ -328,7 +331,9 @@ class HarucourseApplicationTests {
     void updatesOnlyUpdatedAt() {
 
         // given
-        Sample sample = new Sample(null);
+        Sample sample = Sample
+                .builder()
+                .build();
         entityManager
                 .persist(sample);
         entityManager
@@ -367,7 +372,10 @@ class HarucourseApplicationTests {
     void rejectsUnknownStoredCode() {
 
         // given
-        Sample sample = new Sample(SampleStatus.DONE);
+        Sample sample = Sample
+                .builder()
+                .status(SampleStatus.DONE)
+                .build();
         entityManager
                 .persist(sample);
         entityManager
