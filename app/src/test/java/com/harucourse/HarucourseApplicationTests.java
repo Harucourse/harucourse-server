@@ -215,6 +215,36 @@ class HarucourseApplicationTests {
     }
 
     @Test
+    @DisplayName("Swagger 문서에 API 설명, 공통 응답, enum 코드 표시")
+    void documentsApis() throws Exception {
+
+        mockMvc
+                .perform(get("/v3/api-docs"))
+                .andExpect(status()
+                        .isOk())
+                .andExpect(jsonPath("$.info.title")
+                        .value("하루코스 API"))
+                .andExpect(jsonPath("$.servers[0].url")
+                        .value("/"))
+                .andExpect(jsonPath("$.paths['/api/samples'].post.summary")
+                        .value("시험용 값 저장"))
+                .andExpect(jsonPath("$.paths['/api/samples'].post.responses['200'].content['application/json'].schema['$ref']")
+                        .value("#/components/schemas/ApiResultSampleRequest"))
+                .andExpect(jsonPath("$.components.schemas.SampleRequest.properties.status.enum[0]")
+                        .value("in-progress"));
+    }
+
+    @Test
+    @DisplayName("Swagger 화면 열림")
+    void opensSwaggerUi() throws Exception {
+
+        mockMvc
+                .perform(get("/swagger-ui/index.html"))
+                .andExpect(status()
+                        .isOk());
+    }
+
+    @Test
     @DisplayName("허용한 주소의 CORS 요청 통과")
     void allowsConfiguredOrigin() throws Exception {
 

@@ -15,6 +15,9 @@ spring:
     # 먼저 배포된 번호보다 앞선 번호가 나중에 병합돼도 적용
     out-of-order: true
 
+springdoc:
+  default-produces-media-type: application/json
+
 app:
   cors:
     # 쉼표로 여러 주소 지정

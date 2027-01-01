@@ -178,6 +178,7 @@ class ArchitectureTests {
                             "jakarta..",
                             "org.springframework..",
                             "org.slf4j..",
+                            "io.swagger.v3.oas.annotations..",
                             "lombok.."
                     ));
         }
