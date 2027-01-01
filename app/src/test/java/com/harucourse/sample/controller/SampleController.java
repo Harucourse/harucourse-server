@@ -16,12 +16,15 @@ import com.harucourse.sample.dto.SampleRequest;
 import com.harucourse.sample.type.SampleErrorCode;
 import com.harucourse.sample.type.SampleStatus;
 
+import io.swagger.v3.oas.annotations.Operation;
+
 /** 전역 처리 시험용 API, 테스트에서만 등록 */
 @RestController
 @RequestMapping("/api/samples")
 public class SampleController {
 
     /** 받은 값을 그대로 응답 */
+    @Operation(summary = "시험용 값 저장")
     @PostMapping
     public ApiResult<SampleRequest> echo(@Valid @RequestBody SampleRequest request) {
 

@@ -28,6 +28,8 @@ docker compose --env-file ~/.harucourse/.env up -d --wait
 
 `http://localhost:8080/actuator/health`가 `UP`이면 정상입니다.
 
+API 문서는 `http://localhost:8080/swagger-ui/index.html`에서 확인합니다.
+
 ## 검사
 
 PR을 올리기 전에 실행합니다. 테스트가 MySQL 컨테이너를 사용하므로 Docker를 켜 두어야 합니다.
